@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lovable Chat Assistant</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">♥</div>
+        <div class="header-copy">
+          <span class="eyebrow">Lovable Chat Assistant</span>
+          <strong id="projectId">Detecting project…</strong>
+        </div>
+        <span class="connection-dot" title="Uses your current Lovable session"></span>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <h1>What should we build?</h1>
+          <p>Chat with Lovable without leaving your current project.</p>
+        </div>
+      </section>
+
+      <section id="attachments" class="attachments" aria-label="Attachments" hidden></section>
+
+      <form id="composer" class="composer">
+        <textarea id="messageInput" rows="1" maxlength="12000" placeholder="Ask Lovable…" aria-label="Message"></textarea>
+        <div class="composer-actions">
+          <button id="attachButton" class="icon-button" type="button" title="Attach files" aria-label="Attach files">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 1 1-2.8-2.8l8.9-8.9"/></svg>
+          </button>
+          <input id="fileInput" type="file" multiple hidden />
+          <button id="sendButton" class="send-button" type="submit" aria-label="Send message">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
